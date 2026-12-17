@@ -1,0 +1,23 @@
+=== 设备: cuda | 实验: E3_mobilenet_finetune | 模型: mobilenet_v2 ===
+训练集 1706 张，验证集 365 张，类别: ['CT', 'T']
+参数量: 2,226,434（可训练 2,226,434）
+Epoch 01/15 | train_loss 0.4953 acc 0.7989 | val_loss 0.3042 acc 0.9260 f1 0.9250 | lr 3.00e-04  *best*
+Epoch 02/15 | train_loss 0.2149 acc 0.9613 | val_loss 0.2050 acc 0.9644 f1 0.9642 | lr 2.97e-04  *best*
+Epoch 03/15 | train_loss 0.1719 acc 0.9824 | val_loss 0.1909 acc 0.9836 f1 0.9835 | lr 2.87e-04  *best*
+Epoch 04/15 | train_loss 0.1611 acc 0.9836 | val_loss 0.1559 acc 0.9836 f1 0.9835 | lr 2.72e-04
+Epoch 05/15 | train_loss 0.1446 acc 0.9959 | val_loss 0.1565 acc 0.9836 f1 0.9835 | lr 2.51e-04
+Epoch 06/15 | train_loss 0.1353 acc 0.9971 | val_loss 0.1516 acc 0.9863 f1 0.9862 | lr 2.26e-04  *best*
+Epoch 07/15 | train_loss 0.1358 acc 0.9977 | val_loss 0.1472 acc 0.9836 f1 0.9835 | lr 1.97e-04
+Epoch 08/15 | train_loss 0.1311 acc 0.9965 | val_loss 0.1495 acc 0.9808 f1 0.9807 | lr 1.67e-04
+Epoch 09/15 | train_loss 0.1310 acc 0.9988 | val_loss 0.1476 acc 0.9890 f1 0.9890 | lr 1.36e-04  *best*
+Epoch 10/15 | train_loss 0.1308 acc 0.9982 | val_loss 0.1470 acc 0.9863 f1 0.9862 | lr 1.06e-04
+Epoch 11/15 | train_loss 0.1293 acc 0.9994 | val_loss 0.1445 acc 0.9890 f1 0.9890 | lr 7.73e-05
+Epoch 12/15 | train_loss 0.1260 acc 0.9994 | val_loss 0.1432 acc 0.9863 f1 0.9862 | lr 5.21e-05
+Epoch 13/15 | train_loss 0.1265 acc 1.0000 | val_loss 0.1431 acc 0.9918 f1 0.9917 | lr 3.14e-05  *best*
+Epoch 14/15 | train_loss 0.1261 acc 1.0000 | val_loss 0.1433 acc 0.9918 f1 0.9917 | lr 1.58e-05
+Epoch 15/15 | train_loss 0.1261 acc 0.9988 | val_loss 0.1433 acc 0.9890 f1 0.9890 | lr 6.25e-06
+最佳模型已保存为: E:\桌面文件\csgowork\CSGO人物识别系统\models\best_model.pth
+
+训练完成 | 最佳验证准确率 0.9918（Epoch 13）| Macro-F1 0.9917 | 用时 430.9s
+权重: E:\桌面文件\csgowork\CSGO人物识别系统\models\E3_mobilenet_finetune.pth
+日志: E:\桌面文件\csgowork\CSGO人物识别系统\runs\E3_mobilenet_finetune

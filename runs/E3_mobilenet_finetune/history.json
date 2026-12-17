@@ -1,0 +1,181 @@
+{
+  "run_name": "E3_mobilenet_finetune",
+  "config": {
+    "arch": "mobilenet_v2",
+    "img_size": 224,
+    "epochs": 15,
+    "batch_size": 48,
+    "grad_acc": 1,
+    "lr": 0.0003,
+    "optimizer": "adamw",
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.05,
+    "scheduler": "cosine",
+    "aug": true,
+    "freeze_backbone": false,
+    "unfreeze_ratio": 1.0,
+    "dropout": 0.3,
+    "seed": 42,
+    "train_size": 1706,
+    "val_size": 365,
+    "total_params": 2226434,
+    "trainable_params": 2226434
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4953,
+      "train_acc": 0.7989,
+      "val_loss": 0.3042,
+      "val_acc": 0.926,
+      "val_f1": 0.925,
+      "lr": 0.0003,
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2149,
+      "train_acc": 0.9613,
+      "val_loss": 0.205,
+      "val_acc": 0.9644,
+      "val_f1": 0.9642,
+      "lr": 0.0002967549187089701,
+      "is_best": true
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1719,
+      "train_acc": 0.9824,
+      "val_loss": 0.1909,
+      "val_acc": 0.9836,
+      "val_f1": 0.9835,
+      "lr": 0.0002871615004599262,
+      "is_best": true
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1611,
+      "train_acc": 0.9836,
+      "val_loss": 0.1559,
+      "val_acc": 0.9836,
+      "val_f1": 0.9835,
+      "lr": 0.00027163902366467965,
+      "is_best": false
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1446,
+      "train_acc": 0.9959,
+      "val_loss": 0.1565,
+      "val_acc": 0.9836,
+      "val_f1": 0.9835,
+      "lr": 0.0002508658950442904,
+      "is_best": false
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1353,
+      "train_acc": 0.9971,
+      "val_loss": 0.1516,
+      "val_acc": 0.9863,
+      "val_f1": 0.9862,
+      "lr": 0.00022574999999999993,
+      "is_best": true
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1358,
+      "train_acc": 0.9977,
+      "val_loss": 0.1472,
+      "val_acc": 0.9836,
+      "val_f1": 0.9835,
+      "lr": 0.00019738902366467964,
+      "is_best": false
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1311,
+      "train_acc": 0.9965,
+      "val_loss": 0.1495,
+      "val_acc": 0.9808,
+      "val_f1": 0.9807,
+      "lr": 0.0001670224767952465,
+      "is_best": false
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.131,
+      "train_acc": 0.9988,
+      "val_loss": 0.1476,
+      "val_acc": 0.989,
+      "val_f1": 0.989,
+      "lr": 0.00013597752320475344,
+      "is_best": true
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1308,
+      "train_acc": 0.9982,
+      "val_loss": 0.147,
+      "val_acc": 0.9863,
+      "val_f1": 0.9862,
+      "lr": 0.0001056109763353203,
+      "is_best": false
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1293,
+      "train_acc": 0.9994,
+      "val_loss": 0.1445,
+      "val_acc": 0.989,
+      "val_f1": 0.989,
+      "lr": 7.725000000000002e-05,
+      "is_best": false
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.126,
+      "train_acc": 0.9994,
+      "val_loss": 0.1432,
+      "val_acc": 0.9863,
+      "val_f1": 0.9862,
+      "lr": 5.213410495570958e-05,
+      "is_best": false
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.1265,
+      "train_acc": 1.0,
+      "val_loss": 0.1431,
+      "val_acc": 0.9918,
+      "val_f1": 0.9917,
+      "lr": 3.136097633532031e-05,
+      "is_best": true
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.1261,
+      "train_acc": 1.0,
+      "val_loss": 0.1433,
+      "val_acc": 0.9918,
+      "val_f1": 0.9917,
+      "lr": 1.5838499540073748e-05,
+      "is_best": false
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.1261,
+      "train_acc": 0.9988,
+      "val_loss": 0.1433,
+      "val_acc": 0.989,
+      "val_f1": 0.989,
+      "lr": 6.245081291029853e-06,
+      "is_best": false
+    }
+  ],
+  "best_val_acc": 0.9917808219178083,
+  "best_val_f1": 0.9917389041033882,
+  "best_epoch": 13,
+  "elapsed_sec": 430.9,
+  "device": "cuda"
+}

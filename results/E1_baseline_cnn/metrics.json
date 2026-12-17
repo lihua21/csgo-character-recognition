@@ -1,0 +1,133 @@
+{
+  "accuracy": 0.8614,
+  "macro_precision": 0.8604,
+  "macro_recall": 0.8617,
+  "macro_f1": 0.8609,
+  "weighted_f1": 0.8616,
+  "per_class": {
+    "CT": {
+      "precision": 0.84,
+      "recall": 0.8647,
+      "f1": 0.8522,
+      "support": 170
+    },
+    "T": {
+      "precision": 0.8808,
+      "recall": 0.8586,
+      "f1": 0.8696,
+      "support": 198
+    }
+  },
+  "confusion_matrix": [
+    [
+      147,
+      23
+    ],
+    [
+      28,
+      170
+    ]
+  ],
+  "num_samples": 368,
+  "num_correct": 317,
+  "checkpoint": "models/E1_baseline_cnn.pth",
+  "arch": "simple_cnn",
+  "img_size": 128,
+  "split": "test",
+  "best_val_acc": 0.8356164383561644,
+  "correct_examples": [
+    {
+      "filename": "csgo1628634028312018200_png_jpg.rf.1a5114238ee74e186acf06bff7da2633.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 86.96,
+      "prob_CT": 86.96,
+      "prob_T": 13.04,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634157026881800_png_jpg.rf.c071119c882078c7ba96768455cac396.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 100.0,
+      "prob_CT": 100.0,
+      "prob_T": 0.0,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634477594106400_png_jpg.rf.83e582a9acbf7b9acea59032ac41b13a.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 99.98,
+      "prob_CT": 99.98,
+      "prob_T": 0.02,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634478183607200_png_jpg.rf.0006536c74e18a66fe7b83f0733427ba.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 88.26,
+      "prob_CT": 88.26,
+      "prob_T": 11.74,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634478292607900_png_jpg.rf.86cd23b5d9c72a308ed81b3b81365f8e.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 96.4,
+      "prob_CT": 96.4,
+      "prob_T": 3.6,
+      "correct": true
+    }
+  ],
+  "wrong_examples": [
+    {
+      "filename": "csgo1628634138303035100_png_jpg.rf.14e1f1333670fa79db8d62d24168f292.jpg",
+      "true": "CT",
+      "pred": "T",
+      "confidence": 82.84,
+      "prob_CT": 17.16,
+      "prob_T": 82.84,
+      "correct": false
+    },
+    {
+      "filename": "csgo1628634563437606000_png_jpg.rf.14f1bb3f642925c8c50b92d2003f26b4.jpg",
+      "true": "CT",
+      "pred": "T",
+      "confidence": 91.43,
+      "prob_CT": 8.57,
+      "prob_T": 91.43,
+      "correct": false
+    },
+    {
+      "filename": "csgo1628634791972734600_png_jpg.rf.7d781ad5eae1584ace0efbd9a6945193.jpg",
+      "true": "CT",
+      "pred": "T",
+      "confidence": 56.91,
+      "prob_CT": 43.09,
+      "prob_T": 56.91,
+      "correct": false
+    },
+    {
+      "filename": "csgo1628634884972087200_png_jpg.rf.422ea047511b69636af8ecf7521085bf.jpg",
+      "true": "CT",
+      "pred": "T",
+      "confidence": 70.41,
+      "prob_CT": 29.59,
+      "prob_T": 70.41,
+      "correct": false
+    },
+    {
+      "filename": "csgo1628635509555599000_png_jpg.rf.5ee858c4ef42269c65c7d16f9caa56c6.jpg",
+      "true": "CT",
+      "pred": "T",
+      "confidence": 61.62,
+      "prob_CT": 38.38,
+      "prob_T": 61.62,
+      "correct": false
+    }
+  ],
+  "num_wrong": 51
+}

@@ -1,0 +1,111 @@
+{
+  "accuracy": 0.9946,
+  "macro_precision": 0.9945,
+  "macro_recall": 0.9945,
+  "macro_f1": 0.9945,
+  "weighted_f1": 0.9945,
+  "per_class": {
+    "CT": {
+      "precision": 0.9941,
+      "recall": 0.9941,
+      "f1": 0.9941,
+      "support": 170
+    },
+    "T": {
+      "precision": 0.9949,
+      "recall": 0.9949,
+      "f1": 0.9949,
+      "support": 198
+    }
+  },
+  "confusion_matrix": [
+    [
+      169,
+      1
+    ],
+    [
+      1,
+      197
+    ]
+  ],
+  "num_samples": 368,
+  "num_correct": 366,
+  "checkpoint": "models/best_model.pth",
+  "arch": "mobilenet_v2",
+  "img_size": 224,
+  "split": "test",
+  "best_val_acc": 0.9917808219178083,
+  "latency_cpu_ms_mean": 19.6,
+  "latency_cpu_ms_median": 19.67,
+  "latency_gpu_ms_mean": 6.58,
+  "latency_gpu_ms_median": 6.39,
+  "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "correct_examples": [
+    {
+      "filename": "csgo1628634028312018200_png_jpg.rf.1a5114238ee74e186acf06bff7da2633.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 96.86,
+      "prob_CT": 96.86,
+      "prob_T": 3.14,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634138303035100_png_jpg.rf.14e1f1333670fa79db8d62d24168f292.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 95.12,
+      "prob_CT": 95.12,
+      "prob_T": 4.88,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634157026881800_png_jpg.rf.c071119c882078c7ba96768455cac396.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 95.73,
+      "prob_CT": 95.73,
+      "prob_T": 4.27,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634477594106400_png_jpg.rf.83e582a9acbf7b9acea59032ac41b13a.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 98.38,
+      "prob_CT": 98.38,
+      "prob_T": 1.62,
+      "correct": true
+    },
+    {
+      "filename": "csgo1628634478183607200_png_jpg.rf.0006536c74e18a66fe7b83f0733427ba.jpg",
+      "true": "CT",
+      "pred": "CT",
+      "confidence": 94.65,
+      "prob_CT": 94.65,
+      "prob_T": 5.35,
+      "correct": true
+    }
+  ],
+  "wrong_examples": [
+    {
+      "filename": "csgo1628635695477662400_png_jpg.rf.175dd22ea2cd373f79475afd4dd6e589.jpg",
+      "true": "CT",
+      "pred": "T",
+      "confidence": 62.65,
+      "prob_CT": 37.35,
+      "prob_T": 62.65,
+      "correct": false
+    },
+    {
+      "filename": "csgo1628634399230631800_png_jpg.rf.618d77728daec2c0d3a28abfb37ab234.jpg",
+      "true": "T",
+      "pred": "CT",
+      "confidence": 50.17,
+      "prob_CT": 50.17,
+      "prob_T": 49.83,
+      "correct": false
+    }
+  ],
+  "num_wrong": 2
+}

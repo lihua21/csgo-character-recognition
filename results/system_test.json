@@ -1,0 +1,90 @@
+[
+  {
+    "id": "T01",
+    "name": "健康检查 /health",
+    "input": "GET /health",
+    "expected": "HTTP 200 且 model_loaded=true",
+    "actual": "HTTP 200 {\"model_loaded\":true,\"status\":\"ok\"}\n",
+    "pass": true
+  },
+  {
+    "id": "T02",
+    "name": "模型信息 /model-info",
+    "input": "GET /model-info",
+    "expected": "返回模型名称、输入尺寸与类别",
+    "actual": "HTTP 200 arch=mobilenet_v2 input=224 classes=['CT', 'T']",
+    "pass": true
+  },
+  {
+    "id": "T03",
+    "name": "正常 JPG 预测",
+    "input": "CT_01_csgo1628634575481606000_png_jpg.rf.85753ef2516b996961b49fb64e5cd8e7.jpg",
+    "expected": "HTTP 200，返回 prediction/confidence/top3/latency_ms",
+    "actual": "HTTP 200 pred=CT conf=97.32% top3=[('CT', 0.9732), ('T', 0.0268)] latency=197.06ms",
+    "pass": true
+  },
+  {
+    "id": "T04",
+    "name": "正常 JPG 预测（另一类别）",
+    "input": "T_01_csgo1628633742941477900_png_jpg.rf.0a3f9765b8f8468895534ef951d88d39.jpg",
+    "expected": "HTTP 200 并返回置信度",
+    "actual": "HTTP 200 pred=T conf=99.11%",
+    "pass": true
+  },
+  {
+    "id": "T05",
+    "name": "不支持的文件类型",
+    "input": "note.txt",
+    "expected": "HTTP 400 并提示格式错误",
+    "actual": "HTTP 400 {\"error\":\"\\u4e0d\\u652f\\u6301\\u7684\\u56fe\\u7247\\u683c\\u5f0f .txt\\uff0c\\u4ec5\\u652f\\u6301 JPG / PNG / BMP / WEBP\",\"success\":false}\n",
+    "pass": true
+  },
+  {
+    "id": "T06",
+    "name": "伪造扩展名文件",
+    "input": "fake.jpg（文本内容）",
+    "expected": "HTTP 400 并提示无法解析图片",
+    "actual": "HTTP 400 {\"error\":\"\\u65e0\\u6cd5\\u89e3\\u6790\\u56fe\\u7247\\uff0c\\u8bf7\\u786e\\u8ba4\\u6587\\u4ef6\\u662f\\u6709\\u6548\\u7684\\u56fe\\u7247\",\"success\":false}\n",
+    "pass": true
+  },
+  {
+    "id": "T07",
+    "name": "空文件",
+    "input": "empty.jpg（0 字节）",
+    "expected": "HTTP 400 并提示文件为空",
+    "actual": "HTTP 400 {\"error\":\"\\u6587\\u4ef6\\u4e3a\\u7a7a\",\"success\":false}\n",
+    "pass": true
+  },
+  {
+    "id": "T08",
+    "name": "文件过大",
+    "input": "big.jpg（9 MB）",
+    "expected": "HTTP 413 并提示文件过大",
+    "actual": "HTTP 413 {\"error\":\"\\u6587\\u4ef6\\u8fc7\\u5927\\uff0c\\u5355\\u4e2a\\u56fe\\u7247\\u4e0d\\u80fd\\u8d85\\u8fc7 8 MB\",\"success\":false}\n",
+    "pass": true
+  },
+  {
+    "id": "T09",
+    "name": "图片尺寸过小",
+    "input": "tiny.jpg（16×16）",
+    "expected": "HTTP 400 并提示尺寸过小",
+    "actual": "HTTP 400 {\"error\":\"\\u56fe\\u7247\\u5c3a\\u5bf8\\u8fc7\\u5c0f\\uff0816x16\\uff09\\uff0c\\u6700\\u77ed\\u8fb9\\u9700\\u4e0d\\u5c0f\\u4e8e 32 \\u50cf\\u7d20\",\"success\":false}\n",
+    "pass": true
+  },
+  {
+    "id": "T10",
+    "name": "缺少 image 字段",
+    "input": "POST /predict（字段名 file）",
+    "expected": "HTTP 400 并提示缺少图片字段",
+    "actual": "HTTP 400 {\"error\":\"\\u8bf7\\u6c42\\u4e2d\\u7f3a\\u5c11\\u56fe\\u7247\\u5b57\\u6bb5 image\",\"success\":false}\n",
+    "pass": true
+  },
+  {
+    "id": "T11",
+    "name": "示例图片列表",
+    "input": "GET /api/samples",
+    "expected": "返回样例列表",
+    "actual": "HTTP 200 数量=12",
+    "pass": true
+  }
+]

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSGO 人物识别系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <!-- 顶部：项目名称 / 模型状态 / 使用说明 -->
+    <header class="header">
+        <div class="header-row">
+            <div>
+                <h1>CSGO 人物识别系统</h1>
+                <p class="subtitle">基于 PyTorch 与 MobileNetV2 迁移学习的 CT / T 阵营二分类</p>
+            </div>
+            <div class="model-badge" id="modelBadge" title="模型状态">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">模型加载中…</span>
+            </div>
+        </div>
+        <p class="usage">
+            使用说明：上传一张 CS:GO 游戏截图（支持 JPG / PNG / BMP / WEBP，单张不超过 8 MB），系统将实时调用后端保存的
+            PyTorch 模型进行推理，返回预测阵营、置信度、Top-3 结果与推理耗时。
+        </p>
+    </header>
+
+    <!-- 主区域：左侧上传与预览，右侧预测结果 -->
+    <main class="main-grid">
+        <section class="card">
+            <h2 class="card-title">图片上传与预览</h2>
+
+            <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="上传图片">
+                <div class="drop-icon">⬆</div>
+                <p class="drop-main">拖拽图片到此处，或点击选择文件</p>
+                <p class="drop-hint">支持 JPG / PNG / BMP / WEBP，单张不超过 8 MB</p>
+                <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.webp,image/*" hidden>
+            </div>
+
+            <div class="preview-wrap" id="previewWrap" hidden>
+                <img id="previewImage" alt="待预测图片预览">
+                <div class="preview-error" id="previewError" hidden>该文件不是有效的图片，无法生成预览，请重新选择</div>
+                <div class="file-meta">
+                    <span id="fileName"></span>
+                    <span id="fileSize"></span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-ghost" id="selectBtn" type="button">选择图片</button>
+                <button class="btn btn-ghost" id="cameraBtn" type="button">摄像头拍照</button>
+                <button class="btn btn-ghost" id="resetBtn" type="button" hidden>重新选择</button>
+                <button class="btn btn-primary" id="predictBtn" type="button" disabled>开始预测</button>
+            </div>
+
+            <div class="message" id="message" role="alert"></div>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">预测结果</h2>
+
+            <div class="result-empty" id="resultEmpty">
+                <div class="empty-icon">🎯</div>
+                <p>上传图片并点击“开始预测”后，将在此显示模型实时推理结果</p>
+            </div>
+
+            <div class="result-loading" id="resultLoading" hidden>
+                <div class="spinner"></div>
+                <p>正在调用 PyTorch 模型推理…</p>
+            </div>
+
+            <div class="result-error" id="resultError" hidden></div>
+
+            <div class="result-content" id="resultContent" hidden>
+                <div class="result-head">
+                    <div>
+                        <div class="pred-class" id="resultClass">—</div>
+                        <div class="pred-zh" id="resultClassZh">—</div>
+                    </div>
+                    <div class="confidence">
+                        <span class="conf-label">置信度</span>
+                        <span class="conf-value" id="resultConfidence">—</span>
+                    </div>
+                </div>
+                <div class="conf-track"><div class="conf-fill" id="confFill"></div></div>
+
+                <h3 class="sub-title">Top-3 预测结果</h3>
+                <div class="top3-list" id="top3List"></div>
+                <p class="top3-note" id="top3Note" hidden>本任务为 CT / T 二分类，模型仅输出 2 个类别，因此 Top-3 展示全部 2 个类别。</p>
+
+                <div class="meta-row">
+                    <span>推理耗时：<b id="resultLatency">—</b></span>
+                    <span>模型版本：<b id="resultModel">—</b></span>
+                    <span>图片尺寸：<b id="resultSize">—</b></span>
+                </div>
+                <p class="low-conf" id="lowConfNote" hidden>置信度低于 70%，结果仅供参考，建议人工确认。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部：模型介绍 / 数据说明 / 示例图片 -->
+    <section class="info-grid">
+        <div class="card">
+            <h2 class="card-title">模型介绍</h2>
+            <ul class="info-list" id="modelInfoList">
+                <li><span>模型结构</span><b id="infoArch">—</b></li>
+                <li><span>输入尺寸</span><b id="infoInput">—</b></li>
+                <li><span>输出类别</span><b id="infoClasses">—</b></li>
+                <li><span>最佳验证准确率</span><b id="infoValAcc">—</b></li>
+                <li><span>参数量</span><b id="infoParams">—</b></li>
+                <li><span>推理设备</span><b id="infoDevice">—</b></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2 class="card-title">数据说明</h2>
+            <p class="info-text">
+                数据来自 Roboflow 公开的 CS:GO 玩家目标检测数据集（6408 张 640×640 游戏截图，标注 CT 与 T 两类玩家）。
+                本项目按图中多数类提取整图标签，经 MD5 与 dHash 去重后保留 2439 张独立图片，
+                并按 70% / 15% / 15% 分层划分为训练集、验证集与测试集，测试集仅用于最终评估。
+            </p>
+            <p class="info-text">类别说明：CT 为反恐精英阵营，T 为恐怖分子阵营。</p>
+        </div>
+        <div class="card">
+            <h2 class="card-title">示例图片（点击可预测）</h2>
+            <div class="samples" id="samples">
+                <p class="info-text">示例图片加载中…</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        CSGO 人物识别系统 · PyTorch + Flask · 预测结果由 models/best_model.pth 实时推理得到
+    </footer>
+</div>
+
+<!-- 摄像头拍照弹窗 -->
+<div class="modal" id="cameraModal" hidden>
+    <div class="modal-box">
+        <h3>摄像头拍照</h3>
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="modal-actions">
+            <button class="btn btn-primary" id="captureBtn" type="button">拍照并使用</button>
+            <button class="btn btn-ghost" id="closeCameraBtn" type="button">取消</button>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

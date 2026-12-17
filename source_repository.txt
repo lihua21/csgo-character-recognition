@@ -1,0 +1,5 @@
+平台：GitHub / Gitee / GitLab（提交前请填写实际平台）
+项目地址：https://github.com/<your-account>/csgo-character-recognition
+仓库可见性：公开（或已向评阅教师授权访问）
+
+说明：请将本仓库完整推送（保留提交历史，不要只上传 ZIP），并把上面的占位地址替换为真实可访问链接。

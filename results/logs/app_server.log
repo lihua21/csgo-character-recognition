@@ -1,0 +1,39 @@
+[启动] 模型加载成功: best_model.pth | arch=mobilenet_v2 | input=224x224 | classes=['CT', 'T'] | device=cuda
+CSGO 人物识别系统已启动: http://127.0.0.1:5000
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [17/Dec/2026 20:52:56] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "GET /model-info HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "POST /predict HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "POST /predict HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "POST /predict HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "POST /predict HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "POST /predict HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 20:52:56] "POST /predict HTTP/1.1" 413 -
+127.0.0.1 - - [17/Dec/2026 20:52:57] "POST /predict HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 20:52:57] "POST /predict HTTP/1.1" 400 -
+127.0.0.1 - - [17/Dec/2026 20:52:57] "GET /api/samples HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /static/script.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /model-info HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /api/samples HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/CT_01_csgo1628634575481606000_png_jpg.rf.85753ef2516b996961b49fb64e5cd8e7.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/CT_02_csgo1628635571135733700_png_jpg.rf.24ce3715db39e4cee9490f2bc0e95457.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/CT_03_csgo1628698278908558900_png_jpg.rf.00c581a114f58abb8e0959568f69f305.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/CT_04_csgo1628698214645054300_png_jpg.rf.2b9f4ef6e4ae8893ed55f8647390fe9c.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/CT_05_csgo1628697885306184200_png_jpg.rf.14d3a47c32f9b28b595b9c3927a58b6d.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/CT_06_csgo1628634850872054600_png_jpg.rf.48ab11bb4bea4103eb4af39df4c7508b.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/T_01_csgo1628633742941477900_png_jpg.rf.0a3f9765b8f8468895534ef951d88d39.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/T_02_csgo1628633728573854900_png_jpg.rf.0d5d3ffe5d35c212c290251e9721f922.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/T_03_csgo1628697949925683900_png_jpg.rf.1f90c7bbed53751a1adeda32213e1b88.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/T_04_csgo1628696446767375500_png_jpg.rf.35e5e142ccc064d1bcd3905d77a2e7a8.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/T_05_csgo1628697130148325000_png_jpg.rf.3ef51dfcf7ecd915ec6a06e45f8e9291.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:52:58] "GET /samples/T_06_csgo1628635397893159400_png_jpg.rf.27312d13e55662d87a3d98cd09b59a50.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:53:01] "POST /predict HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:53:03] "POST /predict HTTP/1.1" 400 -
