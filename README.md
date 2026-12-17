@@ -13,7 +13,7 @@
 ## 1. 源码仓库链接
 
 - 平台：GitHub / Gitee / GitLab（见 `source_repository.txt`）
-- 项目地址：`https://github.com/lihua21/csgo-character-recognition`
+- 项目地址：`[https://github.com/lihua21/csgo-character-recognition](https://github.com/lihua21/csgo-character-recognition/tree/master)`
 - 仓库可见性：公开（或已向评阅教师授权访问）
 
 ## 2. 项目目录结构
